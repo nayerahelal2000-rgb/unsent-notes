@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متحف الأشياء التي لم تُقَل | The Unsent Notes</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1e1b4b, #0f172a 60%, #020617);
+      color: #f8fafc;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 span {
+      background: linear-gradient(90deg, #e0e7ff, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      color: #94a3b8;
+      font-size: 1rem;
+    }
+
+    .form-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 1rem;
+      color: #fff;
+      font-size: 1rem;
+      resize: none;
+      outline: none;
+      margin-bottom: 1rem;
+    }
+
+    textarea:focus {
+      border-color: #c084fc;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    select, button {
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    select {
+      background: rgba(15, 23, 42, 0.8);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    button {
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      color: #fff;
+      font-weight: 700;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 160px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(192, 132, 252, 0.6);
+    }
+
+    .card p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #f1f5f9;
+      margin-bottom: 1.2rem;
+      overflow-wrap: anywhere;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .tag {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(192, 132, 252, 0.18);
+      color: #e9d5ff;
+      font-size: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><span>متحف الأشياء التي لم تُقَل</span> 💌</h1>
+      <p>مساحة هادئة لترك رسالة لنفسك في المستقبل أو فكرة لم تُقَل بعد</p>
+    </header>
+
+    <div class="form-box">
+      <textarea id="noteInput" rows="3" placeholder="اكتب رسالتك القصيرة هنا..."></textarea>
+      <div class="controls">
+        <select id="tagInput">
+          <option value="لنفسي في المستقبل">لنفسي في المستقبل</option>
+          <option value="امتنان">امتنان</option>
+          <option value="فكرة عابرة">فكرة عابرة</option>
+          <option value="رسالة لم تُرسل">رسالة لم تُرسل</option>
+        </select>
+        <button onclick="addNote()">علّق الرسالة ✨</button>
+      </div>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+  </div>
+
+  <script>
+    const defaultNotes = [
+      {
+        text: "لا تستعجل النتيجة، كل خطوة صغيرة بتاخدها النهاردة بتقربك من اللي بتحلم بيه.",
+        tag: "لنفسي في المستقبل",
+        date: "2026-12-25"
+      },
+      {
+        text: "أحياناً الصمت بيكون أبلغ رد، والهدوء بيكون أكبر قوة.",
+        tag: "فكرة عابرة",
+        date: "2026-12-24"
+      },
+      {
+        text: "شكراً لكل حد ساب أثر لطيف ومشي من غير ما ينتظر مقابل.",
+        tag: "امتنان",
+        date: "2026-12-23"
+      }
+    ];
+
+    let notes = JSON.parse(localStorage.getItem('unsentNotes')) || defaultNotes;
+
+    function renderNotes() {
+      const gallery = document.getElementById('gallery');
+      gallery.innerHTML = '';
+      notes.forEach(note => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <p></p>
+          <div class="card-footer">
+            <span class="tag"></span>
+            <span class="date"></span>
+          </div>
+        `;
+        // textContent: اللي المستخدم بيكتبه يظهر كنص مش ككود
+        card.querySelector('p').textContent = `"${note.text}"`;
+        card.querySelector('.tag').textContent = note.tag;
+        card.querySelector('.date').textContent = note.date;
+        gallery.appendChild(card);
+      });
+    }
+
+    function addNote() {
+      const input = document.getElementById('noteInput');
+      const tag = document.getElementById('tagInput').value;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const today = new Date().toLocaleDateString('en-CA');
+      notes.unshift({ text, tag, date: today });
+      localStorage.setItem('unsentNotes', JSON.stringify(notes));
+      input.value = '';
+      renderNotes();
+    }
+
+    renderNotes();
+  </script>
+</body>
+</html>
